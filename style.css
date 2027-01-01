@@ -1,0 +1,1393 @@
+
+/* ========================================
+   GLOBAL VARIABLES
+======================================== */
+
+:root {
+    color-scheme: dark;
+
+    --bg: #121212;
+    --panel: #1b1b1b;
+    --ink: #f5f5f5;
+    --serif: 'Bodoni MT', Didot, 'Times New Roman', serif;
+}
+
+
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 300 17px/1.6 Arial, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* ========================================
+   HEADER & NAVIGATION
+======================================== */
+
+header {
+    position: fixed;
+    z-index: 10;
+    top: 0;
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 4%;
+
+    background: #121212ed;
+    backdrop-filter: blur(12px);
+
+    font: small-caps 25px var(--serif);
+}
+
+nav {
+    display: flex;
+    gap: clamp(16px, 4vw, 60px);
+}
+
+nav a:hover,
+header > a:hover {
+    color: #aaa;
+}
+
+
+/* ========================================
+   GENERAL SECTION STYLES
+======================================== */
+
+section {
+    position: relative;
+    min-height: 100svh;
+    padding: 110px 7% 65px;
+    overflow: hidden;
+}
+
+h2 {
+    font: small-caps clamp(36px, 5vw, 72px) var(--serif);
+    letter-spacing: .06em;
+    margin: 0 0 20px;
+}
+
+
+/* ========================================
+   HERO SECTION
+======================================== */
+
+.hero {
+    display: grid;
+    place-items: center;
+}
+
+.frame {
+    position: relative;
+
+    border: 1px solid transparent;
+    border-radius: 30px 0 30px 0;
+
+    background:
+        linear-gradient(var(--bg), var(--bg)) padding-box,
+        linear-gradient(45deg, transparent 5%, #777 45%, #eee 90%) border-box;
+}
+
+.hero-frame {
+    width: min(100%, 1050px);
+    padding: clamp(45px, 8vw, 110px) 20px;
+
+    text-align: center;
+
+    animation: frame-in 1.4s ease both;
+}
+
+.hero h1 {
+    font: small-caps clamp(55px, 9vw, 140px)/.77 var(--serif);
+    letter-spacing: .07em;
+    margin: 0;
+}
+
+.hero h1 span {
+    display: block;
+    animation: rise 1s .2s both;
+}
+
+.hero h1 span + span {
+    animation-delay: .4s;
+}
+
+.hero p {
+    font: small-caps clamp(22px, 3.6vw, 48px) var(--serif);
+    margin: 35px 0 0;
+
+    animation: rise 1s .65s both;
+}
+
+
+/* ========================================
+   DECORATIVE CROSS ELEMENTS
+======================================== */
+
+.cross {
+    position: absolute;
+
+    width: 150px;
+    height: 150px;
+
+    pointer-events: none;
+    opacity: .6;
+
+    right: 12%;
+    bottom: 8%;
+}
+
+.cross:before,
+.cross:after {
+    content: '';
+    position: absolute;
+
+    background: linear-gradient(90deg, transparent, #ddd, transparent);
+
+    width: 100%;
+    height: 1px;
+
+    top: 50%;
+    left: 0;
+}
+
+.cross:after {
+    transform: rotate(90deg);
+}
+
+.corner {
+    left: 0;
+    bottom: 4%;
+}
+
+
+/* ========================================
+   ABOUT ME SECTION
+======================================== */
+
+.about {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bio {
+    background:
+        linear-gradient(var(--panel), var(--panel)) padding-box,
+        linear-gradient(135deg, #eee, transparent 80%) border-box;
+
+    width: 60%;
+    padding: 5%;
+    min-height: 480px;
+}
+
+.bio p {
+    max-width: 65%;
+    color: #ccc;
+}
+
+
+/* Portrait */
+
+.portrait {
+    position: relative;
+
+    width: 47%;
+    aspect-ratio: 1;
+    margin-left: -7%;
+
+    border-radius: 28px 0 28px 0;
+    background: #252525;
+
+    display: grid;
+    place-items: center;
+
+    color: #999;
+    overflow: hidden;
+}
+
+.portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* CV Button */
+
+.outline {
+    display: inline-block;
+
+    border: 1px solid #999;
+
+    padding: 12px 24px;
+    margin-top: 45px;
+
+    transition: background .3s, color .3s;
+}
+
+.outline:hover {
+    background: #eee;
+    color: #111;
+}
+
+
+/* ========================================
+   PROJECT CATEGORIES
+======================================== */
+
+.categories {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: clamp(35px, 6vw, 80px);
+}
+
+.categories a {
+    font: small-caps clamp(30px, 5.3vw, 82px) var(--serif);
+    letter-spacing: .08em;
+    text-align: center;
+
+    transition: transform .4s, color .4s;
+}
+
+.categories a:hover {
+    transform: scale(1.035);
+    color: #aaa;
+}
+
+
+/* ========================================
+   PROJECT GALLERY PAGES
+======================================== */
+
+.gallery h1 {
+    font: small-caps clamp(35px, 4.5vw, 65px) var(--serif);
+    text-align: center;
+
+    margin: 50px 0 70px;
+}
+
+
+/* Apprenticeship Years */
+
+.year {
+    max-width: 1100px;
+    margin: auto auto 65px;
+}
+
+.year h2 {
+    font: 300 26px Arial;
+    letter-spacing: 0;
+}
+
+
+/* ========================================
+   PROJECT CAROUSEL
+======================================== */
+
+.carousel {
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+}
+
+.track {
+    display: flex;
+    gap: 20px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    scrollbar-width: none;
+
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+}
+
+
+/* Project Tiles */
+
+.tile {
+    flex: 0 0 calc((100% - 60px) / 4);
+    aspect-ratio: 1;
+
+    background: #1b1b1b;
+    border: 1px solid #999;
+
+    display: grid;
+    place-items: center;
+
+    color: #aaa;
+    cursor: pointer;
+
+    transition: background .3s;
+}
+
+.tile:hover {
+    background: #333;
+}
+
+.tile img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* Navigation Arrows */
+
+.arrow {
+    background: none;
+    border: 0;
+
+    color: #ccc;
+    font-size: 35px;
+
+    cursor: pointer;
+}
+
+.arrow:hover {
+    color: white;
+}
+
+
+/* ========================================
+   PROJECT DETAIL POPUP
+======================================== */
+
+dialog {
+    background: #1b1b1b;
+    color: white;
+
+    border: 1px solid #777;
+
+    padding: 35px;
+    width: min(90%, 700px);
+}
+
+dialog::backdrop {
+    background: #000b;
+}
+
+dialog button {
+    float: right;
+
+    background: none;
+    color: white;
+    border: 0;
+
+    font-size: 25px;
+    cursor: pointer;
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+footer {
+    text-align: center;
+    color: #888;
+
+    padding: 25px;
+}
+
+
+/* ========================================
+   SCROLL ANIMATIONS
+======================================== */
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(35px);
+
+    transition: opacity .9s, transform .9s;
+}
+
+.js .reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* ========================================
+   KEYFRAME ANIMATIONS
+======================================== */
+
+/* Text Entrance */
+
+@keyframes rise {
+
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+
+/* Frame Entrance */
+
+@keyframes frame-in {
+
+    from {
+        opacity: 0;
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        opacity: 1;
+        clip-path: inset(0);
+    }
+
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN – MOBILE
+======================================== */
+
+@media (max-width: 650px) {
+
+    header {
+        font-size: 17px;
+        padding: 18px 4%;
+        gap: 10px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    section {
+        padding: 100px 6% 45px;
+    }
+
+    .about {
+        flex-direction: column;
+    }
+
+    .bio {
+        width: 100%;
+        min-height: 0;
+        padding: 30px;
+    }
+
+    .bio p {
+        max-width: 100%;
+    }
+
+    .portrait {
+        width: 85%;
+        margin: -10px 0 0;
+    }
+
+    .tile {
+        flex-basis: calc((100% - 20px) / 2);
+    }
+
+    .carousel {
+        gap: 5px;
+    }
+
+    .hero h1 {
+        letter-spacing: 0;
+    }
+
+}
+
+
+/* ========================================
+   ACCESSIBILITY – REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+
+
+/* ========================================
+   FLEXIBLE MEDIA PREVIEWS
+======================================== */
+
+.track {
+    min-width: 0;
+    align-items: center;
+}
+
+
+/* Flexible Project Tile */
+
+.media-tile {
+    flex: 0 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    height: clamp(200px, 30vw, 380px);
+    max-width: 100%;
+
+    aspect-ratio: auto;
+
+    overflow: hidden;
+    padding: 0;
+}
+
+
+/* Media Preview Container */
+
+.media-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+
+/* Image, Video & PDF Preview */
+
+.media-tile img,
+.media-tile video,
+.media-tile canvas {
+    display: block;
+
+    width: auto !important;
+    height: 100% !important;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* Media Hover Effect */
+
+.media-tile:hover {
+    border-color: white;
+}
+
+
+
+
+/* ========================================
+   VIDEO LIGHTBOX
+======================================== */
+
+#video-lightbox {
+    position: fixed;
+
+    width: 90vw;
+    max-width: 1200px;
+    max-height: 90vh;
+
+    padding: 0;
+    border: none;
+
+    background: transparent;
+    overflow: visible;
+}
+
+
+/* Dark Background */
+
+#video-lightbox::backdrop {
+    background: rgba(0, 0, 0, .85);
+    backdrop-filter: blur(8px);
+}
+
+
+/* Video Player */
+
+#lightbox-video {
+    display: block;
+
+    width: 100%;
+    max-height: 80vh;
+
+    background: #000;
+    object-fit: contain;
+}
+
+
+/* Close Button */
+
+.video-close {
+    position: absolute;
+
+    top: -45px;
+    right: 0;
+
+    padding: 0;
+    font-size: 35px;
+
+    color: #ccc;
+    background: none;
+    border: none;
+
+    cursor: pointer;
+}
+
+.video-close:hover {
+    color: white;
+}
+
+
+/* Opening Animation */
+
+#video-lightbox[open] {
+    animation: video-in .35s ease both;
+}
+
+@keyframes video-in {
+
+    from {
+        opacity: 0;
+        transform: scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* Prevent Background Scrolling */
+
+body:has(#video-lightbox[open]) {
+    overflow: hidden;
+}
+
+
+
+
+/* ========================================
+   PDF LIGHTBOX
+======================================== */
+
+#pdf-lightbox {
+    position: fixed;
+
+    width: 85vw;
+    max-width: 1200px;
+    height: 85vh;
+    max-height: 85vh;
+
+    padding: 0;
+    border: none;
+
+    background: transparent;
+    overflow: visible;
+}
+
+
+/* Dark Background */
+
+#pdf-lightbox::backdrop {
+    background: rgba(0, 0, 0, .85);
+    backdrop-filter: blur(8px);
+}
+
+
+/* PDF Viewer */
+
+#lightbox-pdf {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    background: #1b1b1b;
+}
+
+
+/* Close Button */
+
+.pdf-close {
+    position: absolute;
+
+    top: -45px;
+    right: 0;
+
+    padding: 0;
+    font-size: 35px;
+
+    color: #ccc;
+    background: none;
+    border: none;
+
+    cursor: pointer;
+}
+
+.pdf-close:hover {
+    color: white;
+}
+
+
+/* Opening Animation */
+
+#pdf-lightbox[open] {
+    animation: pdf-in .35s ease both;
+}
+
+@keyframes pdf-in {
+
+    from {
+        opacity: 0;
+        transform: scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* Prevent Background Scrolling */
+
+body:has(#pdf-lightbox[open]) {
+    overflow: hidden;
+}
+
+
+
+
+/* ========================================
+   IMAGE LIGHTBOX
+======================================== */
+
+#image-lightbox {
+    position: fixed;
+
+    width: fit-content;
+    height: fit-content;
+
+    max-width: 90vw;
+    max-height: 85vh;
+
+    padding: 0;
+    border: none;
+
+    background: transparent;
+    overflow: visible;
+}
+
+
+/* Dark Background */
+
+#image-lightbox::backdrop {
+    background: rgba(0, 0, 0, .85);
+    backdrop-filter: blur(8px);
+}
+
+
+/* Enlarged Image */
+
+#lightbox-image {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: 90vw;
+    max-height: 85vh;
+
+    object-fit: contain;
+}
+
+
+/* Close Button */
+
+.image-close {
+    position: absolute;
+
+    top: -45px;
+    right: 0;
+
+    padding: 0;
+    font-size: 35px;
+
+    color: #ccc;
+    background: none;
+    border: none;
+
+    cursor: pointer;
+}
+
+.image-close:hover {
+    color: white;
+}
+
+
+/* Opening Animation */
+
+#image-lightbox[open] {
+    animation: image-in .35s ease both;
+}
+
+@keyframes image-in {
+
+    from {
+        opacity: 0;
+        transform: scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* Prevent Background Scrolling */
+
+body:has(#image-lightbox[open]) {
+    overflow: hidden;
+}
+
+
+
+
+/* ========================================
+   PROJECT HOVER OVERLAY
+======================================== */
+
+.media-tile {
+    position: relative;
+    min-width: min(180px, 100%);
+}
+
+
+/* Dark overlay */
+
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+    gap: 10px;
+
+    background: rgba(0, 0, 0, .75);
+
+    color: white;
+    text-align: center;
+
+    opacity: 0;
+    transition: opacity .35s ease;
+}
+
+
+/* Show overlay on hover */
+
+.media-tile:hover .project-overlay,
+.media-tile:focus-visible .project-overlay {
+    opacity: 1;
+}
+
+
+/* Project title */
+
+.project-overlay h3 {
+    font: small-caps 26px var(--serif);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* Project category */
+
+.project-overlay p {
+    font-size: 13px;
+    color: #ccc;
+    margin: 0;
+}
+
+
+/* View project button appearance */
+
+.view-project {
+    display: inline-block;
+
+    border: 1px solid #ccc;
+
+    padding: 8px 16px;
+    margin-top: 10px;
+
+    font-size: 13px;
+    color: white;
+
+    transition: background .3s, color .3s;
+}
+
+.view-project:hover {
+    background: white;
+    color: #121212;
+}
+
+
+/* Touchscreen devices */
+
+@media (hover: none) {
+
+    .project-overlay {
+        opacity: 1;
+        background: rgba(0, 0, 0, .55);
+    }
+
+}
+
+
+
+/* ========================================
+   PROJECT LIGHTBOX
+======================================== */
+
+#project-lightbox {
+    position: fixed;
+
+    width: 90vw;
+    max-width: 1400px;
+
+    height: 82vh;
+    max-height: 82vh;
+
+    padding: 0;
+    border: 1px solid #555;
+
+    background: #1b1b1b;
+    color: white;
+
+    overflow: visible;
+}
+
+
+/* Dark background */
+
+#project-lightbox::backdrop {
+    background: rgba(0, 0, 0, .85);
+    backdrop-filter: blur(8px);
+}
+
+
+/* Two-column layout */
+
+.project-layout {
+    display: grid;
+
+    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+
+/* Media area */
+
+#project-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 0;
+
+    background: #121212;
+    overflow: hidden;
+}
+
+
+/* Images and videos */
+
+#project-media img,
+#project-media video {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* PDF viewer */
+
+#project-media iframe {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border: none;
+}
+
+
+/* Information panel */
+
+.project-info {
+    padding: 30px;
+
+    background: #1b1b1b;
+    border-left: 1px solid #555;
+
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+
+
+/* Project title */
+
+#project-title {
+    font: small-caps 32px var(--serif);
+
+    letter-spacing: .03em;
+    margin: 0 0 10px;
+}
+
+
+/* Project category */
+
+#project-category {
+    color: #aaa;
+    font-size: 15px;
+}
+
+
+/* Divider */
+
+.project-info hr {
+    border: none;
+    border-top: 1px solid #555;
+
+    margin: 25px 0;
+}
+
+
+/* Individual information sections */
+
+.project-detail {
+    margin-bottom: 25px;
+}
+
+.project-detail h3 {
+    font-size: 11px;
+    font-weight: 400;
+
+    text-transform: uppercase;
+    letter-spacing: .12em;
+
+    color: #999;
+
+    margin: 0 0 5px;
+}
+
+.project-detail p {
+    font-size: 15px;
+    line-height: 1.6;
+
+    color: #eee;
+    margin: 0;
+
+    white-space: pre-line;
+}
+
+
+/* Close button */
+
+.project-close {
+    position: absolute;
+
+    top: -45px;
+    right: 0;
+
+    padding: 0;
+    border: none;
+
+    font-size: 35px;
+
+    background: none;
+    color: white;
+
+    cursor: pointer;
+}
+
+
+/* Opening animation */
+
+#project-lightbox[open] {
+    animation: project-in .35s ease both;
+}
+
+@keyframes project-in {
+
+    from {
+        opacity: 0;
+        transform: scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* Prevent background scrolling */
+
+body:has(#project-lightbox[open]) {
+    overflow: hidden;
+}
+
+
+
+
+/* ========================================
+   PROJECT LIGHTBOX – MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+    #project-lightbox {
+        width: 92vw;
+        height: 82vh;
+    }
+
+    .project-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+
+        overflow-y: auto;
+    }
+
+    #project-media {
+        height: 50vh;
+    }
+
+    .project-info {
+        padding: 20px;
+
+        border-left: none;
+        border-top: 1px solid #555;
+
+        overflow-y: visible;
+    }
+
+    #project-title {
+        font-size: 26px;
+    }
+
+    .project-overlay h3 {
+        font-size: 20px;
+    }
+
+}
+
+
+
+
+/* ========================================
+   PHOTOGRAPHY GALLERY
+======================================== */
+
+.photo-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+
+    column-count: 3;
+    column-gap: 20px;
+}
+
+
+/* Photo Tiles */
+
+.photo-grid .media-tile {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    min-width: 0;
+    max-width: 100%;
+
+    aspect-ratio: auto;
+
+    margin-bottom: 20px;
+
+    break-inside: avoid;
+
+    overflow: hidden;
+    border: none;
+}
+
+
+/* Original Image Proportions */
+
+.photo-grid .media-tile img {
+    display: block;
+
+    width: 100% !important;
+    height: auto !important;
+
+    max-width: 100%;
+    max-height: none;
+
+    object-fit: contain;
+}
+
+
+/* Placeholder */
+
+.photo-grid .media-preview {
+    width: 100%;
+    min-height: 180px;
+}
+
+
+/* ========================================
+   PHOTOGRAPHY HOVER EFFECT
+======================================== */
+
+.photography-page .project-overlay {
+    background: rgba(0, 0, 0, .35);
+
+    gap: 0;
+
+    opacity: 0;
+
+    transition: opacity .35s ease;
+}
+
+
+/* Show Overlay */
+
+.photography-page .media-tile:hover .project-overlay,
+.photography-page .media-tile:focus-visible .project-overlay {
+    opacity: 1;
+}
+
+
+/* Photo Title */
+
+.photography-page .project-overlay h3 {
+    font: small-caps clamp(18px, 2vw, 28px) var(--serif);
+
+    letter-spacing: .04em;
+    color: white;
+
+    margin: 0;
+}
+
+
+/* Hide Category and View Project Button */
+
+.photography-page .project-overlay p,
+.photography-page .view-project {
+    display: none;
+}
+
+
+/* Hide Category in Lightbox */
+
+.photography-page #project-category {
+    display: none;
+}
+
+
+/* ========================================
+   PHOTOGRAPHY RESPONSIVE DESIGN
+======================================== */
+
+/* Tablet */
+
+@media (max-width: 900px) {
+
+    .photo-grid {
+        column-count: 2;
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 500px) {
+
+    .photo-grid {
+        column-count: 1;
+        column-gap: 15px;
+    }
+
+    .photo-grid .media-tile {
+        margin-bottom: 15px;
+    }
+
+}

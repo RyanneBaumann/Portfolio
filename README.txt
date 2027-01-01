@@ -1,0 +1,1 @@
+Start with VS Code Live Server or GitHub Pages, not file://. PDF previews require internet access to the PDF.js CDN. Replace href paths in gallery pages with your actual files. Example paths are placeholders; no project media is included. Clicking opens the original file in a new tab. Video playback takes place in the new tab. Use public-safe project files only.
