@@ -62,4 +62,17 @@ const observer = new IntersectionObserver(entries => {
         }
     }
 }, { rootMargin: '200px' });
-document.querySelectorAll('.media-tile').forEach(tile => observer.observe(tile));
+
+document.querySelectorAll('.media-tile').forEach(tile => {
+
+    if (document.body.classList.contains('photography-page')) {
+
+        createPreview(tile);
+
+    } else {
+
+        observer.observe(tile);
+
+    }
+
+});
