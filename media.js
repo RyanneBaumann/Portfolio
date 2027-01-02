@@ -16,7 +16,27 @@ async function createPreview(tile) {
     const ext = new URL(url).pathname.split('.').pop().toLowerCase();
     tile.setAttribute('aria-label', `View project: ${title}`);
     try {
-        if (ext === 'pdf') {
+
+    // Custom thumbnail
+    if (tile.dataset.thumbnail) {
+
+        const img = new Image();
+
+        img.alt = title;
+        img.src = tile.dataset.thumbnail;
+
+        try {
+            await img.decode();
+            preview.replaceWith(img);
+            return;
+        } catch (error) {
+            console.warn('Thumbnail unavailable:', img.src);
+        }
+
+    }
+
+    // Automatic preview
+    if (ext === 'pdf') {
             const pdfjs = await loadPDFLibrary();
             const pdf = await pdfjs.getDocument({ url }).promise;
             try {
